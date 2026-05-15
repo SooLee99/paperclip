@@ -345,10 +345,10 @@ export function SidebarAgents() {
 
   return (
     <SidebarSection
-      label="Agents"
+      label="에이전트"
       collapsible={{ open, onOpenChange: setOpen }}
       headerAction={{
-        ariaLabel: "New agent",
+        ariaLabel: "새 에이전트",
         icon: Plus,
         onClick: openNewAgent,
       }}
