@@ -9,6 +9,8 @@ Paperclip 대시보드 한글화를 위해 UI 분석 → 번역 → UX 설명 �
 
 ## 실행 모드: 에이전트 팀
 
+모든 멤버는 `model: "opus"`로 호출한다 (harness 메타 가이드와 일치).
+
 ## 에이전트 구성
 
 | 팀원 | 에이전트 타입 | 역할 | 출력 |
@@ -38,13 +40,13 @@ Paperclip 대시보드 한글화를 위해 UI 분석 → 번역 → UX 설명 �
 TeamCreate(
   team_name: "ko-dashboard-team",
   members: [
-    { name: "ui-analyzer", agent_type: "claude", model: "sonnet",
+    { name: "ui-analyzer", agent_type: "claude", model: "opus",
       prompt: "ui-analyzer 에이전트로서 역할 수행. /Users/soo/workspace-agents/paperclip/.claude/agents/ui-analyzer.md 참조. 작업 디렉토리: /Users/soo/workspace-agents/paperclip" },
-    { name: "localizer", agent_type: "claude", model: "sonnet",
+    { name: "localizer", agent_type: "claude", model: "opus",
       prompt: "localizer 에이전트로서 역할 수행. /Users/soo/workspace-agents/paperclip/.claude/agents/localizer.md 참조. ui-analyzer 완료 후 시작." },
-    { name: "ux-writer", agent_type: "claude", model: "sonnet",
+    { name: "ux-writer", agent_type: "claude", model: "opus",
       prompt: "ux-writer 에이전트로서 역할 수행. /Users/soo/workspace-agents/paperclip/.claude/agents/ux-writer.md 참조. localizer와 병렬 가능." },
-    { name: "qa-agent", agent_type: "claude", model: "sonnet",
+    { name: "qa-agent", agent_type: "claude", model: "opus",
       prompt: "qa-agent로서 역할 수행. /Users/soo/workspace-agents/paperclip/.claude/agents/qa-agent.md 참조. localizer + ux-writer 완료 후 시작." },
   ]
 )
