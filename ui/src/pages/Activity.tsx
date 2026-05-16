@@ -22,6 +22,22 @@ import { History } from "lucide-react";
 
 const ACTIVITY_PAGE_LIMIT = 200;
 
+const ENTITY_TYPE_LABELS: Record<string, string> = {
+  issue: "작업",
+  project: "프로젝트",
+  goal: "목표",
+  agent: "에이전트",
+  company: "조직",
+  routine: "정기 작업",
+  approval: "승인",
+  skill: "스킬",
+  workspace: "작업공간",
+};
+
+function entityTypeLabel(type: string) {
+  return ENTITY_TYPE_LABELS[type] ?? type.charAt(0).toUpperCase() + type.slice(1);
+}
+
 function detailString(event: ActivityEvent, ...keys: string[]) {
   const details = event.details;
   for (const key of keys) {
@@ -49,7 +65,7 @@ export function Activity() {
   const [filter, setFilter] = useState("all");
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Activity" }]);
+    setBreadcrumbs([{ label: "활동 기록" }]);
   }, [setBreadcrumbs]);
 
   const { data, isLoading, error } = useQuery({
@@ -101,7 +117,7 @@ export function Activity() {
   }, [data]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={History} message="Select a company to view activity." />;
+    return <EmptyState icon={History} message="활동 기록을 보려면 조직을 선택하세요." />;
   }
 
   if (isLoading) {
@@ -122,13 +138,13 @@ export function Activity() {
       <div className="flex items-center justify-end">
         <Select value={filter} onValueChange={setFilter}>
           <SelectTrigger className="w-[140px] h-8 text-xs">
-            <SelectValue placeholder="Filter by type" />
+            <SelectValue placeholder="유형으로 필터" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All types</SelectItem>
+            <SelectItem value="all">전체 유형</SelectItem>
             {entityTypes.map((type) => (
               <SelectItem key={type} value={type}>
-                {type.charAt(0).toUpperCase() + type.slice(1)}
+                {entityTypeLabel(type)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -138,7 +154,7 @@ export function Activity() {
       {error && <p className="text-sm text-destructive">{error.message}</p>}
 
       {filtered && filtered.length === 0 && (
-        <EmptyState icon={History} message="No activity yet." />
+        <EmptyState icon={History} message="아직 활동 기록이 없습니다." />
       )}
 
       {filtered && filtered.length > 0 && (

@@ -291,10 +291,10 @@ export function SidebarProjects() {
 
   return (
     <SidebarSection
-      label="Projects"
+      label="프로젝트"
       collapsible={{ open, onOpenChange: setOpen }}
       headerAction={{
-        ariaLabel: "New project",
+        ariaLabel: "새 프로젝트",
         icon: Plus,
         onClick: openNewProject,
       }}
