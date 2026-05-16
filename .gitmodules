@@ -1,0 +1,3 @@
+[submodule "external/harness"]
+	path = external/harness
+	url = https://github.com/SooLee99/harness.git
